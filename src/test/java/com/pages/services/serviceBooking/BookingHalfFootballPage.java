@@ -1,19 +1,15 @@
 package com.pages.services.serviceBooking;
-
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.pages.BasePage;
-import com.pages.services.electricalWork.RegistrationApplicationPage;
 import com.pages.services.electricalWork.SupportRegistrationPage;
-import com.pages.services.electricalWork.WindowRegistrationCompletedPage;
-import com.pages.services.enums.BonusOption;
 import io.qameta.allure.Step;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.nio.file.Paths;
 import static com.utils.BasePageFactory.openPage;
 
-// окно выбор даты  для брони поля
+// окно выбора даты для брони поля
 public class BookingHalfFootballPage extends BasePage {
 
     // логирование
@@ -30,14 +26,14 @@ public class BookingHalfFootballPage extends BasePage {
     private final Locator setNewMonth;                   // кнопка выбора следующего месяца
     private final Locator okButton;                      // кнопка подтверждения
     private final Locator cancelButton;                  // отмена выбора
-    private final Locator timeInterval;                  // выбор поля временного интервала
+
     private final Locator setTime;                       // установка временного интервала
     private final Locator cancelTime;                    // отмена выбранного времен. интервала
     private final Locator comments;                      // поле для заполнения комментария
+    private final Locator nextButton;                    // кнопка "Далее"
 
     private SupportRegistrationPage supportRegistrationPage = new SupportRegistrationPage(page);
     public String textComment;                           // текст, который будет добавлен в поле комментарий
-    public Double currentBonuses;                        // кол-во бонусов после оформления услуги
 
     public BookingHalfFootballPage(Page page) {
         super(page);
@@ -51,10 +47,10 @@ public class BookingHalfFootballPage extends BasePage {
         this.setNewMonth = page.locator("//div[contains(@class, 'MuiPickersArrowSwitcher-root')]//button[contains(@class, 'MuiPickersArrowSwitcher-nextIconButton')]");
         this.okButton = nameLocator("Ок");
         this.cancelButton = nameLocator("Отмена");
-        this.timeInterval = page.locator("//div[@class ='mbsc-timegrid-row']//div[contains(text(), '09:00')]");
         this.setTime = nameLocator("Установить");
         this.cancelTime = nameLocator("Отмена");
         this.comments = page.locator("//label[text()='Комментарий']/following-sibling::div//textarea");
+        this.nextButton = nameLocator("Далее");
     }
 
     @Override
@@ -83,23 +79,19 @@ public class BookingHalfFootballPage extends BasePage {
         }
     }
 
-    @Step("Оформление заявки")
-    public WindowRegistrationCompletedPage registrationAndBonus(BonusOption bonusOption, String time) {
-        setDate();                                                                    // устанавливаем дату
-        supportRegistrationPage.setTimeInterval(timeField,
-                time,
-                setTime);                                                             // устанавливаем временной интервал в формате 09:30
-        textComment = supportRegistrationPage.setTextInComment(comments.first());     // вводим комментарий
-        return openPage(sendRequestButton,                                            // выбираем кнопку "Отправить заявку"
-                page,
-                WindowRegistrationCompletedPage.class);
-    }
-
-    @Step("Выбор даты")
+    @Step("Выбор даты и временного слота")
     private void setDate() {
         dataField.click();                                                            // выбор поля с датой
         int setDay = supportRegistrationPage.setDay(setNewMonth);                     // получаем следующий день для выбора дня получения услуги
         page.locator("button[role='gridcell']:text-is('" + setDay + "'):not([disabled])").click();
         okButton.click();                                                             // принимаем дату
+    }
+
+    @Step("Выбор зоны бронирования")
+    public ChoiseLocationPage returnTimeSlot() {
+        String text = supportRegistrationPage.selectAnyFreeSlot();
+        Locator interval = page.locator("//div[@class ='mbsc-timegrid-row']//div[contains(text(), '" + text + "')]");
+        interval.click();
+        return openPage(nextButton, page, ChoiseLocationPage.class);
     }
 }

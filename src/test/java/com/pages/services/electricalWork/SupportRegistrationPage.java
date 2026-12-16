@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.time.YearMonth;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
+// вспомогательный класс для услуг с выбором даты и времени
 public class SupportRegistrationPage {
 
     protected Page page;
@@ -49,5 +50,27 @@ public class SupportRegistrationPage {
             return 1;
         }
         return null;
+    }
+
+      @Step("Кликает по первому доступному временному слоту.")
+    public String selectAnyFreeSlot() {
+        // Все чипы-слоты
+        Locator allSlots = page.locator("div.MuiChip-root[role='button']");
+
+        // Только доступные (без класса Mui-disabled)
+        Locator freeSlots = page.locator(
+                "div.MuiChip-root[role='button']:not(.Mui-disabled)"
+        );
+
+        int count = freeSlots.count();
+        if (count == 0) {
+            throw new IllegalStateException("Нет доступных временных слотов");
+        }
+
+        Locator firstFree = freeSlots.first();
+        String slotText = firstFree.locator(".MuiChip-label").innerText().trim();
+
+        firstFree.click();
+        return slotText;
     }
 }

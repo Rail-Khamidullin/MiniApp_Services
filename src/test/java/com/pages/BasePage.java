@@ -2,6 +2,8 @@ package com.pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 // Базовый класс для всех страниц.
 public abstract class BasePage {
@@ -18,4 +20,10 @@ public abstract class BasePage {
 
     // Проверка, что страница загружена (абстрактный метод, где каждая страница реализует свою проверку)
     public abstract boolean isPageLoaded(int timeout);
+
+    // Метод возвращает наименование класса в скриншот, в котором его вызывают
+    public static Path screenshotPath(Class<?> clazz, String suffix) {
+        return Paths.get("screenshots/authProfile/"
+                + clazz.getSimpleName() + "_" + suffix + ".png");
+    }
 }

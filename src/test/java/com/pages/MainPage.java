@@ -18,7 +18,6 @@ public class MainPage extends BasePage {
     private final Locator buttonMyApplications;   // кнопка "Мои заявки"
     private final Locator currentBonuses;         // кол-во экобонусов
 
-
     public MainPage(Page page) {
         super(page);
         this.ecoBonuses = page.locator("text='Экобонусы'");

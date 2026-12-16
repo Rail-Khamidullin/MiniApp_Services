@@ -1,55 +1,61 @@
-{
-  "cookies": [
-    {
-      "name": "spid",
-      "value": "1791808411983_7fb836fb8830a6216888894b12f53eb9_6eg4bai8ng5eawhe",
-      "domain": "m.d.doma.ai",
-      "path": "/",
-      "expires": 1826368411.945835,
-      "httpOnly": false,
-      "secure": true,
-      "sameSite": "None"
-    },
-    {
-      "name": "fingerprint",
-      "value": "a1c3f3c042844e0288d109269a84e8e7",
-      "domain": "m.d.doma.ai",
-      "path": "/",
-      "expires": -1,
-      "httpOnly": false,
-      "secure": false,
-      "sameSite": "Lax"
-    },
-    {
-      "name": "NEXT_LOCALE",
-      "value": "ru-RU",
-      "domain": "m.d.doma.ai",
-      "path": "/",
-      "expires": -1,
-      "httpOnly": false,
-      "secure": true,
-      "sameSite": "None"
-    },
-    {
-      "name": "ph_phc_DiQ4OKTFQjK7s9qEKWe6EDtKMawhH9IKW0es6Ni2Al6_posthog",
-      "value": "%7B%22%24device_id%22%3A%2201a1301a-9df2-75b4-9f51-3d52171f0603%22%2C%22distinct_id%22%3A%2201a1301a-9df2-75b4-9f51-3d52171f0603%22%2C%22%24sesid%22%3A%5B1791808413507%2C%2201a1301a-9f44-7ae9-b6de-f5cdd103d6ee%22%2C1791808413507%5D%2C%22%24user_state%22%3A%22anonymous%22%7D",
-      "domain": ".doma.ai",
-      "path": "/",
-      "expires": 1823344413,
-      "httpOnly": false,
-      "secure": true,
-      "sameSite": "Lax"
-    }
-  ],
-  "origins": [
-    {
-      "origin": "https://m.d.doma.ai",
-      "localStorage": [
-        {
-          "name": "__anon_id",
-          "value": "\"a27125fe-cdf3-4b71-a6f4-b2e93fd97fc9\""
-        }
-      ]
-    }
-  ]
-}
+[ {
+  "name" : "spid",
+  "value" : "1796898912045_3ff9a1e934926d8cd43d346e63b368b7_j3da3o8ks3bmu1qe",
+  "url" : null,
+  "domain" : "m.d.doma.ai",
+  "path" : "/",
+  "expires" : 1.831458912110976E9,
+  "httpOnly" : false,
+  "secure" : true,
+  "sameSite" : "NONE"
+}, {
+  "name" : "fingerprint",
+  "value" : "e361d18809634488a2397912228ff989",
+  "url" : null,
+  "domain" : "m.d.doma.ai",
+  "path" : "/",
+  "expires" : 1.831458934463606E9,
+  "httpOnly" : false,
+  "secure" : false,
+  "sameSite" : "LAX"
+}, {
+  "name" : "NEXT_LOCALE",
+  "value" : "ru-RU",
+  "url" : null,
+  "domain" : "m.d.doma.ai",
+  "path" : "/",
+  "expires" : -1.0,
+  "httpOnly" : false,
+  "secure" : true,
+  "sameSite" : "NONE"
+}, {
+  "name" : "keystone.sid",
+  "value" : "s%3As2MFf6NzyiE3UHyY6esk4SFEewzbuCrW.m6T63NcIMbIhwBcrqsnsHmrgQmbr88mvyvkyb3cCdZc",
+  "url" : null,
+  "domain" : "m.d.doma.ai",
+  "path" : "/",
+  "expires" : 1.831458933629819E9,
+  "httpOnly" : true,
+  "secure" : true,
+  "sameSite" : "LAX"
+}, {
+  "name" : "ph_phc_DiQ4OKTFQjK7s9qEKWe6EDtKMawhH9IKW0es6Ni2Al6_posthog",
+  "value" : "%7B%22%24device_id%22%3A%2201a25f85-7ef4-7a96-9569-3314a6a61230%22%2C%22distinct_id%22%3A%22b41848da-6668-46d6-9392-078fab573507%22%2C%22%24sesid%22%3A%5B1796898914610%2C%2201a25f85-8132-70c3-9705-95d885ccaaa1%22%2C1796898914610%5D%2C%22%24epp%22%3Atrue%2C%22%24user_state%22%3A%22identified%22%7D",
+  "url" : null,
+  "domain" : ".doma.ai",
+  "path" : "/",
+  "expires" : 1.828434933E9,
+  "httpOnly" : false,
+  "secure" : true,
+  "sameSite" : "LAX"
+}, {
+  "name" : "residentId",
+  "value" : "44c7f0e2-664f-475c-908e-85cc303ef830",
+  "url" : null,
+  "domain" : "m.d.doma.ai",
+  "path" : "/",
+  "expires" : 1.804674933940463E9,
+  "httpOnly" : false,
+  "secure" : false,
+  "sameSite" : "LAX"
+} ]

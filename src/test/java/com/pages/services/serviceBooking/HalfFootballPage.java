@@ -9,6 +9,7 @@ import static com.data.TextServices.*;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 import static com.utils.BasePageFactory.openPage;
 
+// окно "Бронирование 1/2 футбольного поля (Габариты игрового поля 32х40 м, рекомендуемая команда 6 человек)"
 public class HalfFootballPage extends BasePage {
 
     // Локаторы (инициализируем в конструкторе)
@@ -16,22 +17,19 @@ public class HalfFootballPage extends BasePage {
     private final Locator buttonBack;                          // кнопка "Назад"
     private final Locator mainHeader;                          // главный заголовок "Бронирование 1/2 футбольного поля"
     private final Locator header;                              // заголовок "Об услуге"
-    private final Locator buttonFurther;                       // кнопка "Далее"
+    private final Locator submitApplication;                   // кнопка "Оформить заявку"
     private final Locator halfFootballField;                   // кнопка "Бронирование 1/2 футбольного поля (Габариты игрового поля 32х40 м, рекомендуемая команда 6 человек)"
-    private final Locator disclaimerBlock;                     // дисклеймер снизу
     private final Locator descriptionBlock;                    // блок с описанием услуги
     private final Locator priceBlock;                          // блок с ценой
-
 
     public HalfFootballPage(Page page) {
         super(page);
         this.onMainButton = nameLocator("На главную");
         this.buttonBack = page.locator("//div[contains(@id, 'header')]//button[contains(@class, 'MuiIconButton-root')]");
         this.mainHeader = nameLocator("Бронирование 1/2 футбольного поля (Габариты игрового поля 32х40 м, рекомендуемая команда 6 человек)");
-        this.buttonFurther = nameLocator("Далее");
+        this.submitApplication = nameLocator("Оформить заявку");
         this.header = nameLocator("Об услуге");
         this.descriptionBlock = page.locator("//div[contains(@class, 'MuiBox-root')]//div[@class='css-sdsg2e']");
-        this.disclaimerBlock = page.locator("//div[contains(@class, 'MuiBox-root')]/p[contains(@class, 'MuiTypography-body2')]");
         this.halfFootballField = nameLocator("Бронирование 1/2 футбольного поля (Габариты игрового поля 32х40 м, рекомендуемая команда 6 человек)");
         this.priceBlock = page.locator("//div[contains(@class, 'MuiBox-root')]//div[contains(@class, 'MuiStack-root')]");
     }
@@ -47,13 +45,11 @@ public class HalfFootballPage extends BasePage {
             locatorName = "buttonBack";
             buttonBack.waitFor(new Locator.WaitForOptions().setTimeout(timeout));
             locatorName = "buttonFurther";
-            buttonFurther.waitFor(new Locator.WaitForOptions().setTimeout(timeout));
+            submitApplication.waitFor(new Locator.WaitForOptions().setTimeout(timeout));
             locatorName = "mainHeader";
             mainHeader.waitFor(new Locator.WaitForOptions().setTimeout(timeout));
             locatorName = "header";
             header.waitFor(new Locator.WaitForOptions().setTimeout(timeout));
-            locatorName = "disclaimerBlock";
-            disclaimerBlock.waitFor(new Locator.WaitForOptions().setTimeout(timeout));
             locatorName = "descriptionBlock";
             descriptionBlock.waitFor(new Locator.WaitForOptions().setTimeout(timeout));
             locatorName = "halfFootballField";
@@ -88,6 +84,6 @@ public class HalfFootballPage extends BasePage {
     // открыть страницу Бронирование 1/2 футбольного поля
     public BookingHalfFootballPage tapToBookingHalfFootballPage() {
         halfFootballField.click();
-        return openPage(buttonFurther, page, BookingHalfFootballPage.class);
+        return openPage(submitApplication, page, BookingHalfFootballPage.class);
     }
 }
